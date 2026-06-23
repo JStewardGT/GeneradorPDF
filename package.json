@@ -7,6 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
+  "engines": {
+    "node": ">=18"
+  },
   "author": "Johan Galeano",
   "license": "ISC",
   "description": "PDFForge es una aplicación web que te permite convertir páginas web en archivos PDF de manera rápida y sencilla. Simplemente ingresa la URL del sitio web que deseas convertir, y PDFForge generará un archivo PDF con el contenido completo de la página.",
