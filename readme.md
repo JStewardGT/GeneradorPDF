@@ -12,6 +12,8 @@ PDFForge es una aplicación web que te permite convertir páginas web en archivo
 - Node.js
 - npm (Node Package Manager)
 
+Puppeteer descarga su propia versión de Chromium durante la instalación, por lo que funciona en Windows, macOS y Linux sin configuración adicional.
+
 ## Instalación
 
 1. Clona este repositorio:
@@ -27,11 +29,22 @@ PDFForge es una aplicación web que te permite convertir páginas web en archivo
     npm install
     ```
 
+## Configuración
+
+El servicio se puede ajustar mediante variables de entorno:
+
+- `PORT`: puerto en el que escucha el servidor (por defecto `3000`).
+- `PUPPETEER_EXECUTABLE_PATH`: ruta a un binario de Chrome/Chromium específico. Si no se define, se usa el Chromium que incluye Puppeteer. Útil en hosts donde prefieras usar el Chrome del sistema (por ejemplo, en Windows/IIS: `C:\Program Files\Google\Chrome\Application\chrome.exe`).
+
+> **Nota CORS:** solo se aceptan solicitudes desde los orígenes incluidos en la lista `allowedOrigins` de `index.js`. Para habilitar un nuevo sitio consumidor, añádelo a ese arreglo.
+
 ## Uso
 
 1. Inicia el servidor:
 
     ```bash
+    npm start
+    # o bien
     node index.js
     ```
 

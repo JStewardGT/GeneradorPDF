@@ -3,7 +3,12 @@ const puppeteer = require("puppeteer");
 async function generatePdf({ url, margin = {} }) {
   const browser = await puppeteer.launch({
     headless: true,
-    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    // Use a custom Chrome/Chromium via PUPPETEER_EXECUTABLE_PATH if set;
+    // otherwise fall back to the Chromium that Puppeteer bundles. This keeps
+    // the service working across Windows, macOS, and Linux hosts.
+    ...(process.env.PUPPETEER_EXECUTABLE_PATH
+      ? { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH }
+      : {}),
     args: ["--no-sandbox"],
     defaultViewport: {
       width: 750,
